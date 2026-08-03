@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { min-height: 100%; background: #030303; }
+body {
+  min-height: 100%;
+  margin: 0;
+  background-color: #050505;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.80), rgba(0, 0, 0, 0.94)),
+    radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.14), transparent 36rem),
+    url('/background-banner.png');
+  background-attachment: fixed;
+  background-position: center, center top, center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #f8fafc;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+input, select, textarea { color-scheme: dark; }
+
+@layer components {
+  .nav-button { @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-bold text-white transition hover:border-amber-400/40 hover:bg-white/10 hover:text-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400/60; }
+  .nav-button-primary { @apply border-amber-400 bg-amber-400 text-black hover:bg-amber-300 hover:text-black; }
+  .panel { @apply rounded-3xl border border-white/10 bg-black/75 p-5 shadow-soft backdrop-blur sm:p-6; }
+  .hero-panel { @apply rounded-3xl border border-amber-400/20 bg-gradient-to-br from-black/95 via-black/85 to-amber-950/45 p-6 shadow-soft sm:p-9; }
+  .eyebrow { @apply text-xs font-black uppercase tracking-[0.22em] text-amber-300; }
+  .page-title { @apply mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl; }
+  .page-description { @apply mt-3 max-w-3xl text-sm leading-6 text-white/65 sm:text-base; }
+  .field-label { @apply block text-sm font-semibold text-white/75; }
+  .field-control { @apply w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-white outline-none transition placeholder:text-white/30 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/25 disabled:cursor-not-allowed disabled:opacity-50; }
+  .primary-button { @apply inline-flex min-h-12 items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-center font-extrabold text-black transition hover:bg-amber-300 focus:outline-none focus:ring-4 focus:ring-amber-300/30 disabled:cursor-not-allowed disabled:opacity-50; }
+  .secondary-button { @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-center text-sm font-bold text-white transition hover:border-amber-400/40 hover:bg-white/10 hover:text-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400/50; }
+  .notice { @apply rounded-2xl border border-amber-400/25 bg-amber-400/10 px-4 py-3 text-sm text-amber-100; }
+  .notice-error { @apply border-red-400/30 bg-red-500/10 text-red-100; }
+  .metric-card { @apply rounded-2xl border border-white/10 bg-black/75 p-5 shadow-soft; }
+  .metric-value { @apply mt-2 text-3xl font-black text-white; }
+  .table-link { @apply inline-flex rounded-lg bg-amber-400 px-3 py-2 text-xs font-extrabold text-black hover:bg-amber-300; }
+  .data-table { @apply w-full min-w-[720px] border-collapse text-left text-sm; }
+  .data-table th { @apply border-b border-white/10 bg-white/5 px-5 py-4 text-xs font-black uppercase tracking-wide text-white/55; }
+  .data-table td { @apply border-b border-white/10 px-5 py-4 text-white/75; }
+  .data-table tbody tr:hover { @apply bg-white/5; }
+  .detail-card { @apply rounded-2xl border border-white/10 bg-white/5 p-5; }
+  .detail-title { @apply text-lg font-black text-white; }
+  .detail-list { @apply mt-4 space-y-3 text-sm; }
+  .detail-list div { @apply grid gap-1 sm:grid-cols-[130px_1fr]; }
+  .detail-list dt { @apply text-white/45; }
+  .detail-list dd { @apply m-0 break-words text-white/85; }
+}
+
+@media print {
+  body, html { background: white !important; color: black !important; }
+  header, footer, .print-hidden { display: none !important; }
+  main { max-width: none !important; padding: 0 !important; }
+  .print-card { border: 0 !important; background: white !important; box-shadow: none !important; color: black !important; }
+  .print-card * { color: black !important; border-color: #d1d5db !important; background: transparent !important; }
+}

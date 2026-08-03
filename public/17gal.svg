@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">HDX-style 17 Gallon moving tote illustration</title>
+  <desc id="desc">Black heavy-duty storage tote with a yellow lid, labeled 17 GAL.</desc>
+  <defs>
+    <linearGradient id="lid-17gal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe04a"/><stop offset=".55" stop-color="#ffc400"/><stop offset="1" stop-color="#c99700"/>
+    </linearGradient>
+    <linearGradient id="body-17gal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#303030"/><stop offset=".45" stop-color="#171717"/><stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" rx="42" fill="#f8fafc"/>
+  <ellipse cx="450" cy="407.0" rx="167.7" ry="26" fill="#000" opacity=".16"/>
+  <g>
+    <path d="M277.0 178.0 H623.0 L602.1 383.0 H297.9 Z" fill="url(#body-17gal)" stroke="#050505" stroke-width="8"/>
+    <path d="M328.9 208.0 L345.9 361.0" stroke="#4b4b4b" stroke-width="7" opacity=".34"/>
+<path d="M387.7 208.0 L396.4 361.0" stroke="#4b4b4b" stroke-width="7" opacity=".34"/>
+<path d="M450.0 208.0 L450.0 361.0" stroke="#4b4b4b" stroke-width="7" opacity=".34"/>
+<path d="M512.3 208.0 L503.6 361.0" stroke="#4b4b4b" stroke-width="7" opacity=".34"/>
+<path d="M571.1 208.0 L554.1 361.0" stroke="#4b4b4b" stroke-width="7" opacity=".34"/>
+    <path d="M255.0 137.0 L282.3 119.0 H617.7 L645.0 137.0 L633.3 183.0 H266.7 Z" fill="url(#lid-17gal)" stroke="#141414" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M294.0 136.0 H606.0" stroke="#ffe977" stroke-width="8" opacity=".75"/>
+    <path d="M317.4 153.0 H582.6" stroke="#b78900" stroke-width="7" opacity=".58"/>
+    <path d="M294.0 196.0 H606.0" stroke="#606060" stroke-width="6" opacity=".28"/>
+    <rect x="375.9" y="264.1" width="148.2" height="55.4" rx="12" fill="#111" opacity=".82"/>
+    <text x="450" y="302.8" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="48.8" font-weight="800" font-style="italic" fill="#f5f5f5">HDX</text>
+    <rect x="262.8" y="216.0" width="28" height="61.5" rx="10" fill="#090909" stroke="#3c3c3c" stroke-width="4"/>
+    <rect x="609.2" y="216.0" width="28" height="61.5" rx="10" fill="#090909" stroke="#3c3c3c" stroke-width="4"/>
+  </g>
+  <g transform="translate(110,490)">
+    <rect width="680" height="82" rx="24" fill="#0b0b0b"/>
+    <text x="340" y="34" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="800" fill="#fff">17 GAL MOVING TOTE</text>
+    <text x="340" y="62" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#facc15">Load A Tote product illustration</text>
+  </g>
+</svg>
