@@ -24,7 +24,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
 
     const product: ToteProduct = {
       id: params.id,
-      name: typeof body.name === 'string' && body.name.trim() ? body.name.trim().slice(0, 200) : 'HDX Tough Storage Tote',
+      name: typeof body.name === 'string' && body.name.trim() ? body.name.trim().slice(0, 200) : 'Load A Tote Tough Storage Tote',
       size: typeof body.size === 'string' && body.size.trim() ? body.size.trim().slice(0, 80) : params.id.toUpperCase(),
       description: typeof body.description === 'string' ? body.description.trim().slice(0, 1000) : '',
       image: typeof body.image === 'string' && body.image.startsWith('/') ? body.image : `/${params.id}.svg`,

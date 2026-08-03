@@ -7,7 +7,7 @@ create extension if not exists pgcrypto;
 -- PRODUCTS -------------------------------------------------------------------
 create table if not exists public.products (
   id text primary key,
-  name text not null default 'HDX Tough Storage Tote',
+  name text not null default 'Load A Tote Tough Storage Tote',
   size text not null default '',
   description text not null default '',
   image text not null default '',
@@ -26,7 +26,7 @@ create table if not exists public.products (
 
 -- Add every column used by the current app. Earlier versions used image_url
 -- instead of image, so both columns are retained and synchronized.
-alter table public.products add column if not exists name text default 'HDX Tough Storage Tote';
+alter table public.products add column if not exists name text default 'Load A Tote Tough Storage Tote';
 alter table public.products add column if not exists size text default '';
 alter table public.products add column if not exists description text default '';
 alter table public.products add column if not exists image text default '';
@@ -44,11 +44,11 @@ alter table public.products add column if not exists updated_at timestamptz defa
 
 update public.products
 set
-  name = coalesce(nullif(trim(name), ''), 'HDX Tough Storage Tote'),
+  name = coalesce(nullif(trim(name), ''), 'Load A Tote Tough Storage Tote'),
   size = coalesce(nullif(trim(size), ''), upper(id)),
   description = coalesce(description, ''),
-  image = coalesce(nullif(trim(image), ''), nullif(trim(image_url), ''), '/' || id || '.svg'),
-  image_url = coalesce(nullif(trim(image_url), ''), nullif(trim(image), ''), '/' || id || '.svg'),
+  image = coalesce(nullif(trim(image), ''), nullif(trim(image_url), ''), '/' || id || '.png'),
+  image_url = coalesce(nullif(trim(image_url), ''), nullif(trim(image), ''), '/' || id || '.png'),
   daily = greatest(coalesce(daily, 0), 0),
   three_day = greatest(coalesce(three_day, 0), 0),
   seven_day = greatest(coalesce(seven_day, 0), 0),
@@ -60,7 +60,7 @@ set
   created_at = coalesce(created_at, now()),
   updated_at = coalesce(updated_at, now());
 
-alter table public.products alter column name set default 'HDX Tough Storage Tote';
+alter table public.products alter column name set default 'Load A Tote Tough Storage Tote';
 alter table public.products alter column size set default '';
 alter table public.products alter column description set default '';
 alter table public.products alter column image set default '';
@@ -409,12 +409,12 @@ insert into public.products as existing (
   is_out_of_stock, sort_order
 )
 values
-('12gal', 'HDX Tough Storage Tote', '12 GAL', 'Compact tote for books, tools, pantry items, and smaller rooms.', '/12gal.svg', '/12gal.svg', 3, 7, 9, 14, 20, 28, false, 1),
-('17gal', 'HDX Tough Storage Tote', '17 GAL', 'A versatile size for kitchens, offices, and everyday household goods.', '/17gal.svg', '/17gal.svg', 4, 8, 10, 16, 22, 30, false, 2),
-('27gal', 'HDX Tough Storage Tote', '27 GAL', 'The standard moving size for clothing, decor, dishes, and general packing.', '/27gal.svg', '/27gal.svg', 5, 10, 12, 18, 26, 34, false, 3),
-('35gal', 'HDX Tough Storage Tote', '35 GAL', 'Extra room for bedding, toys, seasonal items, and bulkier loads.', '/35gal.svg', '/35gal.svg', 6, 12, 14, 20, 28, 38, false, 4),
-('45gal', 'HDX Tough Storage Tote', '45 GAL', 'Large-capacity tote for heavy household loads and longer moves.', '/45gal.svg', '/45gal.svg', 7, 14, 16, 24, 34, 46, false, 5),
-('65gal', 'HDX Tough Storage Tote', '65 GAL', 'Oversized tote for large, lightweight items and storage overflow.', '/65gal.svg', '/65gal.svg', 8, 16, 18, 26, 36, 48, false, 6)
+('12gal', 'Load A Tote Tough Storage Tote', '12 GAL', 'Compact tote for books, tools, pantry items, and smaller rooms.', '/12gal.png', '/12gal.png', 3, 7, 9, 14, 20, 28, false, 1),
+('17gal', 'Load A Tote Tough Storage Tote', '17 GAL', 'A versatile size for kitchens, offices, and everyday household goods.', '/17gal.png', '/17gal.png', 4, 8, 10, 16, 22, 30, false, 2),
+('27gal', 'Load A Tote Tough Storage Tote', '27 GAL', 'The standard moving size for clothing, decor, dishes, and general packing.', '/27gal.png', '/27gal.png', 5, 10, 12, 18, 26, 34, false, 3),
+('35gal', 'Load A Tote Tough Storage Tote', '35 GAL', 'Extra room for bedding, toys, seasonal items, and bulkier loads.', '/35gal.png', '/35gal.png', 6, 12, 14, 20, 28, 38, false, 4),
+('45gal', 'Load A Tote Tough Storage Tote', '45 GAL', 'Large-capacity tote for heavy household loads and longer moves.', '/45gal.png', '/45gal.png', 7, 14, 16, 24, 34, 46, false, 5),
+('65gal', 'Load A Tote Tough Storage Tote', '65 GAL', 'Oversized tote for large, lightweight items and storage overflow.', '/65gal.png', '/65gal.png', 8, 16, 18, 26, 36, 48, false, 6)
 on conflict (id) do update set
   name = case when trim(existing.name) = '' then excluded.name else existing.name end,
   size = case when trim(existing.size) = '' then excluded.size else existing.size end,
